@@ -53,6 +53,8 @@ itemsRouter.get('/new', itemsController.getNewItemForm);
 itemsRouter.post('/new', validateItemBody, itemsController.createItem);
 itemsRouter.get('/:itemId/edit', validateItemId, itemsController.getEditItemForm);
 itemsRouter.post('/:itemId/edit', validateItemId, validateItemBody, itemsController.updateItem);
+itemsRouter.get('/:itemId/delete', validateItemId, itemsController.getDeleteItemForm);
+itemsRouter.post('/:itemId/delete', validateItemId, itemsController.deleteItem);
 itemsRouter.get('/:itemId', validateItemId, itemsController.getItemDetails);
 
 export { itemsRouter };

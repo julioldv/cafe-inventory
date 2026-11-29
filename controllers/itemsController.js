@@ -184,4 +184,48 @@ async function updateItem(req, res) {
   }
 }
 
-export { getItemDetails, getNewItemForm, createItem, getEditItemForm, updateItem };
+async function getDeleteItemForm(req, res) {
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    return res.status(400).send('Invalid item ID');
+  }
+
+  const itemId = req.params.itemId;
+
+  const item = await db.getItemById(itemId);
+
+  if (!item) {
+    return res.status(404).send('Item not found');
+  }
+
+  return res.render('deleteItem', { item });
+}
+
+async function deleteItem(req, res) {
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    return res.status(400).send('Invalid item ID');
+  }
+
+  const itemId = req.params.itemId;
+
+  const item = await db.deleteItem(itemId);
+
+  if (!item) {
+    return res.status(404).send('Item not found');
+  }
+
+  return res.redirect(303, `/categories/${item.category_id}`);
+}
+
+export {
+  getItemDetails,
+  getNewItemForm,
+  createItem,
+  getEditItemForm,
+  updateItem,
+  getDeleteItemForm,
+  deleteItem,
+};
