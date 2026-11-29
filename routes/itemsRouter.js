@@ -9,7 +9,7 @@ const validateItemId = param('itemId')
   .bail()
   .toInt();
 
-const validateCreateItem = [
+const validateItemBody = [
   body('name')
     .isString()
     .withMessage('Name must be a string')
@@ -50,7 +50,9 @@ const validateCreateItem = [
 const itemsRouter = Router();
 
 itemsRouter.get('/new', itemsController.getNewItemForm);
-itemsRouter.post('/new', validateCreateItem, itemsController.createItem);
+itemsRouter.post('/new', validateItemBody, itemsController.createItem);
+itemsRouter.get('/:itemId/edit', validateItemId, itemsController.getEditItemForm);
+itemsRouter.post('/:itemId/edit', validateItemId, validateItemBody, itemsController.updateItem);
 itemsRouter.get('/:itemId', validateItemId, itemsController.getItemDetails);
 
 export { itemsRouter };

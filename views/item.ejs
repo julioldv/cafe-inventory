@@ -6,6 +6,13 @@
     <title><%= item.name %> | Cafe Inventory</title>
 </head>
 <body>
+    <header>
+        <h1><%= item.name %></h1>
+
+        <a href="/items/<%= item.id %>/edit">
+            Edit item
+        </a>
+    </header>
     <main>
         <a href="/categories/<%= item.category_id %>">
             Back to <%= item.category_name %>

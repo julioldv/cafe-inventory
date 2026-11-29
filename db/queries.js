@@ -80,6 +80,23 @@ async function updateCategory(id, categoryData) {
   return rows[0];
 }
 
+async function updateItem(id, itemData) {
+  const { name, category_id, quantity, unit } = itemData;
+
+  const { rows } = await pool.query(
+    `UPDATE items
+     SET name = $1,
+         category_id = $2,
+         quantity = $3,
+         unit = $4
+     WHERE id = $5
+     RETURNING *`,
+    [name, category_id, quantity, unit, id],
+  );
+
+  return rows[0];
+}
+
 export {
   getAllCategories,
   getCategoryById,
@@ -88,4 +105,5 @@ export {
   createCategory,
   createItem,
   updateCategory,
+  updateItem,
 };
