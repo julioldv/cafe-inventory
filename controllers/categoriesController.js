@@ -161,6 +161,68 @@ async function updateCategory(req, res) {
   }
 }
 
+async function getDeleteCategoryForm(req, res) {
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    return res.status(400).send('Invalid category ID');
+  }
+
+  const categoryId = req.params.categoryId;
+
+  const category = await db.getCategoryById(categoryId);
+
+  if (!category) {
+    return res.status(404).send('Category not found');
+  }
+
+  const items = await db.getItemsByCategoryId(categoryId);
+
+  return res.render('deleteCategory', {
+    category,
+    items,
+    deletionConflict: false,
+  });
+}
+
+async function deleteCategory(req, res) {
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    return res.status(400).send('Invalid category ID');
+  }
+
+  const categoryId = req.params.categoryId;
+
+  try {
+    const category = await db.deleteCategory(categoryId);
+
+    if (!category) {
+      return res.status(404).send('Category not found');
+    }
+
+    return res.redirect(303, '/');
+  } catch (error) {
+    if (error.code === '23503' && error.constraint === 'items_category_id_fkey') {
+      const category = await db.getCategoryById(categoryId);
+
+      if (!category) {
+        return res.status(404).send('Category not found');
+      }
+
+      const items = await db.getItemsByCategoryId(categoryId);
+
+      return res.status(409).render('deleteCategory', {
+        category,
+        items,
+        deletionConflict: true,
+      });
+    }
+
+    throw error;
+  }
+}
+
 export {
   getAllCategories,
   getCategoryDetails,
@@ -168,4 +230,6 @@ export {
   createCategory,
   getEditCategoryForm,
   updateCategory,
+  getDeleteCategoryForm,
+  deleteCategory,
 };

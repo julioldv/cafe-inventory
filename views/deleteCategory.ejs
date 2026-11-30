@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Category | Cafe Inventory</title>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Delete category</h1>
+        </header>
+
+        <section>
+            <% if (items.length > 0) { %>
+
+                <h2><%= category.name %></h2>
+
+                <p>
+                    <strong>
+                        This category cannot be deleted.
+                    </strong>
+                </p>
+
+                <p>
+                    It still contains <%= items.length %> inventory
+                    <%= items.length === 1 ? 'item' : 'items' %>.
+                    Delete them or move them to another category first.
+                </p>
+
+                <a href="/categories/<%= category.id %>">
+                    Back to category
+                </a>
+
+            <% } else if (deletionConflict) { %>
+
+                <h2><%= category.name %></h2>
+
+                <p>
+                    The deletion was blocked because this category
+                    contained inventory items.
+                </p>
+
+                <p>
+                    The category is now empty.
+                    Open the confirmation page again to retry.
+                </p>
+
+                <a href="/categories/<%= category.id %>">
+                    Back to category
+                </a>
+
+            <% } else { %>
+
+                <h2>Confirm deletion</h2>
+
+                <p>
+                    Are you sure you want to delete
+                    <strong><%= category.name %></strong>?
+                </p>
+
+                <p>Associated items: <%= items.length %></p>
+
+                <p>
+                    <strong>
+                        This action cannot be undone.
+                    </strong>
+                </p>
+
+                <form
+                    action="/categories/<%= category.id %>/delete"
+                    method="POST"
+                >
+                    <button type="submit">
+                        Delete category
+                    </button>
+                </form>
+
+                <a href="/categories/<%= category.id %>">
+                    Cancel
+                </a>
+
+            <% } %>
+        </section>
+    </main>
+</body>
+</html>

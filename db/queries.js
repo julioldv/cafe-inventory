@@ -108,6 +108,17 @@ async function deleteItem(id) {
   return rows[0];
 }
 
+async function deleteCategory(id) {
+  const { rows } = await pool.query(
+    `DELETE FROM categories
+     WHERE id = $1
+     RETURNING *`,
+    [id],
+  );
+
+  return rows[0];
+}
+
 export {
   getAllCategories,
   getCategoryById,
@@ -118,4 +129,5 @@ export {
   updateCategory,
   updateItem,
   deleteItem,
+  deleteCategory,
 };

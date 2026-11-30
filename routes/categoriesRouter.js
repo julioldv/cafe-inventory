@@ -48,6 +48,18 @@ categoriesRouter.post(
   categoriesController.updateCategory,
 );
 
+categoriesRouter.get(
+  '/:categoryId/delete',
+  validateCategoryId,
+  categoriesController.getDeleteCategoryForm,
+);
+
+categoriesRouter.post(
+  '/:categoryId/delete',
+  validateCategoryId,
+  categoriesController.deleteCategory,
+);
+
 categoriesRouter.get('/:categoryId', validateCategoryId, categoriesController.getCategoryDetails);
 
 export { categoriesRouter };
