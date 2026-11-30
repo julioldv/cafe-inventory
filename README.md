@@ -2,7 +2,13 @@
 
 A server-rendered inventory management application for a small café. It allows users to organize ingredients and supplies into categories, track available quantities, and manage inventory records through a responsive web interface.
 
-Built as part of [The Odin Project's Inventory Application](https://www.theodinproject.com/lessons/node-path-nodejs-inventory-application) project, with a focus on backend development, relational database design, and data integrity.
+## Live demo
+
+[View Café Inventory](https://cafe-inventory-8m2u.onrender.com)
+
+This is a demonstration application containing sample
+inventory data. The public demo allows visitors to
+create, update, and delete records.
 
 ## Features
 
@@ -18,13 +24,13 @@ Built as part of [The Odin Project's Inventory Application](https://www.theodinp
 
 ## Tech stack
 
-| Layer | Technologies |
-| --- | --- |
-| Backend | Node.js, Express |
-| Database | PostgreSQL, node-postgres (`pg`) |
-| Validation | express-validator |
-| Frontend | EJS, HTML, CSS |
-| Development tools | npm, ESLint, Prettier, Git |
+| Layer             | Technologies                     |
+| ----------------- | -------------------------------- |
+| Backend           | Node.js, Express                 |
+| Database          | PostgreSQL, node-postgres (`pg`) |
+| Validation        | express-validator                |
+| Frontend          | EJS, HTML, CSS                   |
+| Development tools | npm, ESLint, Prettier, Git       |
 
 ## Database design
 
@@ -151,14 +157,14 @@ cafe-inventory/
 
 ## Development commands
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Run locally with watch mode and `.env` configuration |
-| `npm start` | Start the server with environment-provided configuration |
-| `npm run lint` | Check JavaScript with ESLint |
-| `npm run lint:fix` | Apply supported ESLint fixes |
-| `npm run format` | Format files with Prettier |
-| `npm run format:check` | Check formatting |
+| Command                | Description                                              |
+| ---------------------- | -------------------------------------------------------- |
+| `npm run dev`          | Run locally with watch mode and `.env` configuration     |
+| `npm start`            | Start the server with environment-provided configuration |
+| `npm run lint`         | Check JavaScript with ESLint                             |
+| `npm run lint:fix`     | Apply supported ESLint fixes                             |
+| `npm run format`       | Format files with Prettier                               |
+| `npm run format:check` | Check formatting                                         |
 
 ## Project status and limitations
 
