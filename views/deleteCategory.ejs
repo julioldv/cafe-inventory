@@ -1,27 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delete Category | Cafe Inventory</title>
-</head>
+<%- include('partials/head', { title: 'Delete category' }) %>
 <body>
-    <main>
-        <header>
+    <%- include('partials/header') %>
+    <main class="page page--narrow" id="main-content">
+        <header class="page-heading">
             <h1>Delete category</h1>
         </header>
 
-        <section>
+        <section class="panel confirmation-panel">
             <% if (items.length > 0) { %>
 
                 <h2><%= category.name %></h2>
 
-                <p>
-                    <strong>
-                        This category cannot be deleted.
-                    </strong>
-                </p>
+                <p class="warning"><strong>This category cannot be deleted.</strong></p>
 
                 <p>
                     It still contains <%= items.length %> inventory
@@ -29,7 +21,7 @@
                     Delete them or move them to another category first.
                 </p>
 
-                <a href="/categories/<%= category.id %>">
+                <a class="back-link" href="/categories/<%= category.id %>">
                     Back to category
                 </a>
 
@@ -47,7 +39,7 @@
                     Open the confirmation page again to retry.
                 </p>
 
-                <a href="/categories/<%= category.id %>">
+                <a class="back-link" href="/categories/<%= category.id %>">
                     Back to category
                 </a>
 
@@ -62,22 +54,18 @@
 
                 <p>Associated items: <%= items.length %></p>
 
-                <p>
-                    <strong>
-                        This action cannot be undone.
-                    </strong>
-                </p>
+                <p class="warning"><strong>This action cannot be undone.</strong></p>
 
                 <form
                     action="/categories/<%= category.id %>/delete"
                     method="POST"
                 >
-                    <button type="submit">
+                    <button class="button button--danger" type="submit">
                         Delete category
                     </button>
                 </form>
 
-                <a href="/categories/<%= category.id %>">
+                <a class="back-link" href="/categories/<%= category.id %>">
                     Cancel
                 </a>
 

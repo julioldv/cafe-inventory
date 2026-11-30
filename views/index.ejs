@@ -1,35 +1,33 @@
-
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cafe Inventory | Categories</title>
-</head>
+<%- include('partials/head', { title: 'Inventory categories' }) %>
 <body>
-    <main>
-        <header>
-            <h1>All categories from Cafe Inventory</h1>
-            <a href="/categories/new">Create category</a>
-            <a href="/items/new">Create item</a>
+    <%- include('partials/header') %>
+    <main class="page" id="main-content">
+        <header class="page-heading">
+            <p class="eyebrow">Stock management</p>
+            <h1>Inventory categories</h1>
+            <p>Manage your café ingredients and supplies.</p>
+            <div class="actions">
+                <a class="button" href="/categories/new">Create category</a>
+                <a class="button button--secondary" href="/items/new">Create item</a>
+            </div>
         </header>
-
-        <section>
-            <h2>Categories</h2>
-
+        <section aria-labelledby="categories-heading">
+            <h2 id="categories-heading">Categories</h2>
             <% if (categories.length === 0) { %>
-                <p>No categories registered yet.</p>
+                <p class="empty-state">No categories registered yet.</p>
             <% } else { %>
-                <% categories.forEach(category => { %>
-                    <article>
-                        <h3>
-                            <a href="/categories/<%= category.id %>">
-                                <%= category.name %>
-                            </a>
-                        </h3>
-                        <p><%= category.description %></p>
-                    </article>
-                <% }); %>
+                <div class="category-grid">
+                    <% categories.forEach(category => { %>
+                        <article class="panel category-card">
+                            <h3><a href="/categories/<%= category.id %>"><%= category.name %></a></h3>
+                            <% if (category.description) { %>
+                                <p><%= category.description %></p>
+                            <% } %>
+                        </article>
+                    <% }); %>
+                </div>
             <% } %>
         </section>
     </main>

@@ -1,45 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= category.name %> | Cafe Inventory</title>
-</head>
+<%- include('partials/head', { title: category.name }) %>
 <body>
-    <main>
-        <header>
+    <%- include('partials/header') %>
+    <main class="page" id="main-content">
+        <a class="back-link" href="/">All categories</a>
+        <header class="page-heading">
+            <p class="eyebrow">Category</p>
             <h1><%= category.name %></h1>
-            <p><%= category.description %></p>
-
-            <a href="/categories/<%= category.id %>/edit">
-                Edit category
-            </a>
-
-            <a href="/categories/<%= category.id %>/delete">
-                Delete category
-            </a>
+            <% if (category.description) { %>
+                <p><%= category.description %></p>
+            <% } %>
+            <div class="actions">
+                <a class="button button--secondary" href="/categories/<%= category.id %>/edit">Edit category</a>
+                <a class="button button--danger-outline" href="/categories/<%= category.id %>/delete">Delete category</a>
+            </div>
         </header>
-
-        <section>
-            <h2>Items</h2>
-
+        <section aria-labelledby="items-heading">
+            <h2 id="items-heading">Inventory items</h2>
             <% if (items.length === 0) { %>
-                <p>This category has no items yet.</p>
+                <p class="empty-state">This category has no items yet.</p>
             <% } else { %>
-                <ul>
-                    <% items.forEach(item => { %>
-                        <li>
-                            <a href="/items/<%= item.id%>">
-                                <%= item.name %>
-                            </a>
-                             — <%= item.quantity %> <%= item.unit %>
-                        </li>
-                    <% }); %>
-                </ul>
+                <div class="panel table-wrap" role="region" aria-label="Inventory items table" tabindex="0">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Item</th>
+                                <th scope="col" class="numeric">Quantity</th>
+                                <th scope="col">Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% items.forEach(item => { %>
+                                <tr>
+                                    <th scope="row"><a href="/items/<%= item.id %>"><%= item.name %></a></th>
+                                    <td class="numeric"><%= item.quantity %></td>
+                                    <td><%= item.unit %></td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
             <% } %>
         </section>
-
-        <a href="/">Back to home</a>
     </main>
 </body>
 </html>

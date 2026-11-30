@@ -1,40 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= item.name %> | Cafe Inventory</title>
-</head>
+<%- include('partials/head', { title: item.name }) %>
 <body>
-    <main>
-        <a href="/categories/<%= item.category_id %>">
-            Back to <%= item.category_name %>
-        </a>
-
-    <header>
-        <h1><%= item.name %></h1>
-
-        <a href="/items/<%= item.id %>/edit">
-            Edit item
-        </a>
-        <a href="/items/<%= item.id %>/delete">
-            Delete item
-        </a>
-    </header>
-
-        <section>
-            <h2>Item details</h2>
-
-            <dl>
+    <%- include('partials/header') %>
+    <main class="page page--narrow" id="main-content">
+        <a class="back-link" href="/categories/<%= item.category_id %>">Back to <%= item.category_name %></a>
+        <header class="page-heading">
+            <p class="eyebrow">Inventory item</p>
+            <h1><%= item.name %></h1>
+            <div class="actions">
+                <a class="button button--secondary" href="/items/<%= item.id %>/edit">Edit item</a>
+                <a class="button button--danger-outline" href="/items/<%= item.id %>/delete">Delete item</a>
+            </div>
+        </header>
+        <section class="panel" aria-labelledby="details-heading">
+            <h2 id="details-heading">Item details</h2>
+            <dl class="details">
                 <dt>Category</dt>
-                <dd><%= item.category_name %></dd>
-
+                <dd><a href="/categories/<%= item.category_id %>"><%= item.category_name %></a></dd>
                 <dt>Available quantity</dt>
-                <dd><%= item.quantity %> <%= item.unit %></dd>
+                <dd class="stock-value"><%= item.quantity %> <span><%= item.unit %></span></dd>
             </dl>
         </section>
-
-        <a href="/">All categories</a>
     </main>
 </body>
 </html>

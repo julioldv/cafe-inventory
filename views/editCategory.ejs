@@ -1,20 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Category | Cafe Inventory</title>
-</head>
+<%- include('partials/head', { title: 'Edit category' }) %>
 <body>
-    <main>
-        <header>
+    <%- include('partials/header') %>
+    <main class="page page--narrow" id="main-content">
+        <header class="page-heading">
             <h1>Edit category</h1>
             <p>Update your category information.</p>
         </header>
 
         <% if (errors.length > 0) { %>
-            <section>
+            <section class="alert" role="alert">
                 <h2>Please correct the following errors:</h2>
 
                 <ul>
@@ -25,11 +21,11 @@
             </section>
         <% } %>
 
-        <form
+        <form class="panel form-panel"
             action="/categories/<%= categoryId %>/edit"
             method="POST"
         >
-            <div>
+            <div class="field">
                 <label for="name">Name:</label>
 
                 <input
@@ -42,7 +38,7 @@
                 >
             </div>
 
-            <div>
+            <div class="field">
                 <label for="description">
                     Description (optional):
                 </label>
@@ -54,10 +50,10 @@
                 ><%= values.description %></textarea>
             </div>
 
-            <button type="submit">Save changes</button>
+            <button class="button" type="submit">Save changes</button>
         </form>
 
-        <a href="/categories/<%= categoryId %>">
+        <a class="back-link" href="/categories/<%= categoryId %>">
             Cancel
         </a>
     </main>

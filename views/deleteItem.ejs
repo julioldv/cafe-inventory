@@ -1,18 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delete Item | Cafe Inventory</title>
-</head>
+<%- include('partials/head', { title: 'Delete item' }) %>
 <body>
-    <main>
-        <header>
+    <%- include('partials/header') %>
+    <main class="page page--narrow" id="main-content">
+        <header class="page-heading">
             <h1>Delete inventory item</h1>
         </header>
 
-        <section>
+        <section class="panel confirmation-panel">
             <h2>Confirm deletion</h2>
 
             <p>
@@ -20,7 +16,7 @@
                 <strong><%= item.name %></strong>?
             </p>
 
-            <dl>
+            <dl class="details">
                 <dt>Category</dt>
                 <dd><%= item.category_name %></dd>
 
@@ -28,18 +24,16 @@
                 <dd><%= item.quantity %> <%= item.unit %></dd>
             </dl>
 
-            <p>
-                <strong>This action cannot be undone.</strong>
-            </p>
+            <p class="warning"><strong>This action cannot be undone.</strong></p>
 
             <form
                 action="/items/<%= item.id %>/delete"
                 method="POST"
             >
-                <button type="submit">Delete item</button>
+                <button class="button button--danger" type="submit">Delete item</button>
             </form>
 
-            <a href="/items/<%= item.id %>">Cancel</a>
+            <a class="back-link" href="/items/<%= item.id %>">Cancel</a>
         </section>
     </main>
 </body>
