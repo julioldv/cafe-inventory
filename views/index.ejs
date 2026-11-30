@@ -1,35 +1,35 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cafe Inventory | Categories</title>
+    <%- include('partials/head', { title: 'Categories' }) %>
 </head>
 <body>
-    <main>
-        <header>
-            <h1>All categories from Cafe Inventory</h1>
-            <a href="/categories/new">Create category</a>
-            <a href="/items/new">Create item</a>
+    <%- include('partials/header') %>
+    <main class="container stack">
+        <header class="page-heading">
+            <h1>Inventory categories</h1>
+            <p class="muted">Manage your café supplies and ingredients.</p>
+            <div class="actions">
+                <a class="btn" href="/categories/new">Create category</a>
+                <a class="btn btn-secondary" href="/items/new">Create item</a>
+            </div>
         </header>
-
-        <section>
-            <h2>Categories</h2>
-
+        <section class="stack" aria-labelledby="categories-heading">
+            <h2 id="categories-heading">Categories</h2>
             <% if (categories.length === 0) { %>
-                <p>No categories registered yet.</p>
+                <p class="empty">No categories registered yet.</p>
             <% } else { %>
-                <% categories.forEach(category => { %>
-                    <article>
-                        <h3>
-                            <a href="/categories/<%= category.id %>">
-                                <%= category.name %>
-                            </a>
-                        </h3>
-                        <p><%= category.description %></p>
-                    </article>
-                <% }); %>
+                <div class="category-grid">
+                    <% categories.forEach(category => { %>
+                        <article class="category-card">
+                            <h3><a href="/categories/<%= category.id %>"><%= category.name %></a></h3>
+                            <% if (category.description) { %>
+                                <p class="muted"><%= category.description %></p>
+                            <% } %>
+                            <a class="card-link" href="/categories/<%= category.id %>" aria-label="View category: <%= category.name %>">View category &rarr;</a>
+                        </article>
+                    <% }); %>
+                </div>
             <% } %>
         </section>
     </main>

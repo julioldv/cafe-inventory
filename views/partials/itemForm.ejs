@@ -1,0 +1,44 @@
+<% if (categories.length === 0) { %>
+    <section class="panel stack">
+        <p>No categories are available. Create a category before saving an item.</p>
+        <div class="actions">
+            <a class="btn" href="/categories/new">Create category</a>
+            <a class="btn btn-secondary" href="<%= cancelUrl %>">Cancel</a>
+        </div>
+    </section>
+<% } else { %>
+    <form class="panel stack" action="<%= action %>" method="POST">
+        <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" value="<%= values.name %>" maxlength="50" required>
+        </div>
+        <div class="field">
+            <label for="category_id">Category</label>
+            <select name="category_id" id="category_id" required>
+                <option value="" <%= !categories.some(category => String(category.id) === values.category_id) ? 'selected' : '' %>>Select a category</option>
+                <% categories.forEach(category => { %>
+                    <option value="<%= category.id %>" <%= String(category.id) === values.category_id ? 'selected' : '' %>><%= category.name %></option>
+                <% }); %>
+            </select>
+        </div>
+        <div class="field-grid">
+            <div class="field">
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity" name="quantity" min="0" max="2147483647" step="1" value="<%= values.quantity %>" required>
+            </div>
+            <div class="field">
+                <label for="unit">Unit</label>
+                <select name="unit" id="unit" required>
+                    <option value="">Select a unit</option>
+                    <option value="g" <%= values.unit === 'g' ? 'selected' : '' %>>Grams (g)</option>
+                    <option value="ml" <%= values.unit === 'ml' ? 'selected' : '' %>>Milliliters (ml)</option>
+                    <option value="pcs" <%= values.unit === 'pcs' ? 'selected' : '' %>>Pieces (pcs)</option>
+                </select>
+            </div>
+        </div>
+        <div class="actions">
+            <button class="btn" type="submit"><%= submitLabel %></button>
+            <a class="btn btn-secondary" href="<%= cancelUrl %>">Cancel</a>
+        </div>
+    </form>
+<% } %>

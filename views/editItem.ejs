@@ -1,132 +1,22 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Item | Cafe Inventory</title>
+    <%- include('partials/head', { title: 'Edit item' }) %>
 </head>
 <body>
-    <main>
-        <header>
+    <%- include('partials/header') %>
+    <main class="container narrow stack">
+        <header class="page-heading">
             <h1>Edit inventory item</h1>
+            <p class="muted">Update stock details and category.</p>
         </header>
-
-        <% if (errors.length > 0) { %>
-            <section>
-                <h2>Please correct the following errors:</h2>
-
-                <ul>
-                    <% errors.forEach(error => { %>
-                        <li><%= error.msg %></li>
-                    <% }); %>
-                </ul>
-            </section>
-        <% } %>
-
-        <% if (categories.length === 0) { %>
-            <p>
-                No categories are available.
-                Create a category before updating this item.
-            </p>
-
-            <a href="/categories/new">Create category</a>
-
-        <% } else { %>
-            <form action="/items/<%= itemId %>/edit" method="POST">
-
-                <div>
-                    <label for="name">Name:</label>
-
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value="<%= values.name %>"
-                        maxlength="50"
-                        required
-                    >
-                </div>
-
-                <div>
-                    <label for="category_id">Category:</label>
-
-                    <select
-                        name="category_id"
-                        id="category_id"
-                        required
-                    >
-                        <option
-                            value=""
-                            <%= !categories.some(category =>
-                                String(category.id) === values.category_id
-                            ) ? 'selected' : '' %>
-                        >
-                            Select a category
-                        </option>
-
-                        <% categories.forEach(category => { %>
-                            <option
-                                value="<%= category.id %>"
-                                <%= String(category.id) === values.category_id
-                                    ? 'selected'
-                                    : '' %>
-                            >
-                                <%= category.name %>
-                            </option>
-                        <% }); %>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="quantity">Quantity:</label>
-
-                    <input
-                        type="number"
-                        id="quantity"
-                        name="quantity"
-                        min="0"
-                        max="2147483647"
-                        step="1"
-                        value="<%= values.quantity %>"
-                        required
-                    >
-                </div>
-
-                <div>
-                    <label for="unit">Unit:</label>
-
-                    <select name="unit" id="unit" required>
-                        <option value="">Select a unit</option>
-
-                        <option
-                            value="g"
-                            <%= values.unit === 'g' ? 'selected' : '' %>
-                        >
-                            Grams (g)
-                        </option>
-
-                        <option
-                            value="ml"
-                            <%= values.unit === 'ml' ? 'selected' : '' %>
-                        >
-                            Milliliters (ml)
-                        </option>
-
-                        <option
-                            value="pcs"
-                            <%= values.unit === 'pcs' ? 'selected' : '' %>
-                        >
-                            Pieces (pcs)
-                        </option>
-                    </select>
-                </div>
-
-                <button type="submit">Save changes</button>
-            </form>
-        <% } %>
-
-        <a href="/items/<%= itemId %>">Cancel</a>
+        <%- include('partials/errors', { errors }) %>
+        <%- include('partials/itemForm', {
+            action: '/items/' + itemId + '/edit',
+            submitLabel: 'Save changes',
+            cancelUrl: '/items/' + itemId,
+            values, categories
+        }) %>
     </main>
 </body>
 </html>

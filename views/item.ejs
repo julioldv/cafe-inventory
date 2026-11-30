@@ -1,40 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= item.name %> | Cafe Inventory</title>
+    <%- include('partials/head', { title: item.name }) %>
 </head>
 <body>
-    <main>
-        <a href="/categories/<%= item.category_id %>">
-            Back to <%= item.category_name %>
-        </a>
-
-    <header>
-        <h1><%= item.name %></h1>
-
-        <a href="/items/<%= item.id %>/edit">
-            Edit item
-        </a>
-        <a href="/items/<%= item.id %>/delete">
-            Delete item
-        </a>
-    </header>
-
-        <section>
+    <%- include('partials/header') %>
+    <main class="container narrow stack">
+        <div><a href="/categories/<%= item.category_id %>">&larr; Back to <%= item.category_name %></a></div>
+        <header class="page-heading">
+            <h1><%= item.name %></h1>
+            <div class="actions">
+                <a class="btn btn-secondary" href="/items/<%= item.id %>/edit">Edit item</a>
+                <a class="btn btn-danger-outline" href="/items/<%= item.id %>/delete">Delete item</a>
+            </div>
+        </header>
+        <section class="panel stack">
             <h2>Item details</h2>
-
-            <dl>
+            <dl class="details">
                 <dt>Category</dt>
-                <dd><%= item.category_name %></dd>
-
+                <dd><a href="/categories/<%= item.category_id %>"><%= item.category_name %></a></dd>
                 <dt>Available quantity</dt>
-                <dd><%= item.quantity %> <%= item.unit %></dd>
+                <dd class="quantity"><%= item.quantity %> <%= item.unit %></dd>
             </dl>
         </section>
-
-        <a href="/">All categories</a>
     </main>
 </body>
 </html>

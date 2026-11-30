@@ -1,0 +1,14 @@
+<form class="panel stack" action="<%= action %>" method="POST">
+    <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" value="<%= values.name %>" maxlength="50" required>
+    </div>
+    <div class="field">
+        <label for="description">Description (optional)</label>
+        <textarea id="description" name="description" rows="4"><%= values.description %></textarea>
+    </div>
+    <div class="actions">
+        <button class="btn" type="submit"><%= submitLabel %></button>
+        <a class="btn btn-secondary" href="<%= cancelUrl %>">Cancel</a>
+    </div>
+</form>

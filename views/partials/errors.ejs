@@ -1,0 +1,10 @@
+<% if (errors.length > 0) { %>
+    <section class="notice" aria-labelledby="form-errors">
+        <h2 id="form-errors">Please correct the following errors:</h2>
+        <ul>
+            <% errors.forEach(error => { %>
+                <li><%= error.msg %></li>
+            <% }); %>
+        </ul>
+    </section>
+<% } %>

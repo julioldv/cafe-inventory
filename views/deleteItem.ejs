@@ -1,45 +1,26 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delete Item | Cafe Inventory</title>
+    <%- include('partials/head', { title: 'Delete item' }) %>
 </head>
 <body>
-    <main>
-        <header>
-            <h1>Delete inventory item</h1>
-        </header>
-
-        <section>
+    <%- include('partials/header') %>
+    <main class="container narrow stack">
+        <h1>Delete inventory item</h1>
+        <section class="panel stack">
             <h2>Confirm deletion</h2>
-
-            <p>
-                Are you sure you want to delete
-                <strong><%= item.name %></strong>?
-            </p>
-
-            <dl>
+            <p>Are you sure you want to delete <strong><%= item.name %></strong>?</p>
+            <dl class="details">
                 <dt>Category</dt>
                 <dd><%= item.category_name %></dd>
-
                 <dt>Available quantity</dt>
                 <dd><%= item.quantity %> <%= item.unit %></dd>
             </dl>
-
-            <p>
-                <strong>This action cannot be undone.</strong>
-            </p>
-
-            <form
-                action="/items/<%= item.id %>/delete"
-                method="POST"
-            >
-                <button type="submit">Delete item</button>
+            <p class="notice"><strong>This action cannot be undone.</strong></p>
+            <form class="actions" action="/items/<%= item.id %>/delete" method="POST">
+                <button class="btn btn-danger" type="submit">Delete item</button>
+                <a class="btn btn-secondary" href="/items/<%= item.id %>">Cancel</a>
             </form>
-
-            <a href="/items/<%= item.id %>">Cancel</a>
         </section>
     </main>
 </body>
