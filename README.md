@@ -10,6 +10,20 @@ This is a demonstration application containing sample
 inventory data. The public demo allows visitors to
 create, update, and delete records.
 
+## Screenshots
+
+### Inventory overview
+
+![Inventory overview](docs/screenshots/inventory.png)
+
+### Category details
+
+![Category details](docs/screenshots/category.png)
+
+### Server-side validation
+
+![Server-side validation](docs/screenshots/validation.png)
+
 ## Features
 
 - Full CRUD operations for categories and inventory items.
