@@ -6,6 +6,10 @@ A server-rendered inventory management application for a small café. It allows 
 
 [View Café Inventory](https://cafe-inventory-8m2u.onrender.com)
 
+The application is hosted on Render, with PostgreSQL
+provided by Neon. The initial request may experience
+a cold start due to the free hosting plans.
+
 This is a demonstration application containing sample
 inventory data. The public demo allows visitors to
 create, update, and delete records.
@@ -127,6 +131,10 @@ PGPASSWORD=YOUR_DATABASE_PASSWORD
 ```
 
 Replace the placeholder password with the password you chose. Do not commit `.env` or real credentials.
+
+Alternatively, the application supports a PostgreSQL
+connection string through the `DATABASE_URL` environment
+variable, which is used in production.
 
 ### 4. Initialize the schema and optional demo data
 
